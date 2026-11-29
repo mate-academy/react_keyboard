@@ -1,24 +1,26 @@
 import React from 'react';
 
+type Props = {};
+
 type State = {
   pressedKey: string | null;
 };
 
-export class App extends React.Component<State> {
+export class App extends React.Component<Props, State> {
   state: State = {
     pressedKey: null,
   };
 
-  keyboard_click = (event: KeyboardEvent) => {
+  handleKeyUp = (event: KeyboardEvent) => {
     this.setState({ pressedKey: event.key });
   };
 
   componentDidMount(): void {
-    document.addEventListener('keyup', this.keyboard_click);
+    document.addEventListener('keyup', this.handleKeyUp);
   }
 
   componentWillUnmount(): void {
-    document.removeEventListener('keyup', this.keyboard_click);
+    document.removeEventListener('keyup', this.handleKeyUp);
   }
 
   render() {
