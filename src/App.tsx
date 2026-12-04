@@ -1,13 +1,13 @@
 import React from 'react';
 
-export class App extends React.Component<{}, { lastPressedKey: string }> {
+export class App extends React.Component<{}, { pressedKey: string }> {
   state = {
-    lastPressedKey: '',
+    pressedKey: '',
   };
 
   handleKeyUp = (event: KeyboardEvent) => {
     this.setState({
-      lastPressedKey: event.key,
+      pressedKey: event.key,
     });
   };
 
@@ -23,8 +23,8 @@ export class App extends React.Component<{}, { lastPressedKey: string }> {
     return (
       <div className="App">
         <p className="App__message">
-          {this.state.lastPressedKey
-            ? `The last pressed key is [${this.state.lastPressedKey}]`
+          {this.state.pressedKey
+            ? `The last pressed key is [${this.state.pressedKey}]`
             : `Nothing was pressed yet`}
         </p>
       </div>
