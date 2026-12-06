@@ -1,37 +1,38 @@
 import React from 'react';
 
 type State = {
-  keyup: string;
+  pressedKey: string;
 };
 
-type KeyupHandle = (event: KeyboardEvent) => void;
+type HandleKeyup  = (event: KeyboardEvent) => void;
 export class App extends React.Component<{}, State> {
   state: Readonly<State> = {
-    keyup: '',
-  }
+    pressedKey: '',
+  };
 
-  keyupHandle: KeyupHandle = (event) => {
-    this.setState({ keyup: event.key });
-  }
+  handleKeyup : HandleKeyup  = event => {
+    this.setState({ pressedKey: event.key });
+  };
 
   componentDidMount(): void {
-    document.addEventListener('keyup', this.keyupHandle);
+    document.addEventListener('keyup', this.handleKeyup );
   }
 
   componentWillUnmount(): void {
-    document.removeEventListener('keyup', this.keyupHandle);
+    document.removeEventListener('keyup', this.handleKeyup );
   }
-  
-  render() {
-    const { keyup } = this.state;
 
-    return ( 
+  render() {
+    const { pressedKey } = this.state;
+
+    return (
       <div className="App">
-        {keyup === '' 
-          ? <p className="App__message">Nothing was pressed yet</p> 
-          : <p className="App__message">{`The last pressed key is [${keyup}]`}</p>
-        }
+        {pressedKey === '' ? (
+          <p className="App__message">Nothing was pressed yet</p>
+        ) : (
+          <p className="App__message">{`The last pressed key is [${pressedKey}]`}</p>
+        )}
       </div>
-    )
+    );
   }
-};
+}
