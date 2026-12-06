@@ -18,6 +18,8 @@ export class App extends React.Component<{}, State> {
   }
 
   handleKeyUp = (event: KeyboardEvent) => {
+    // eslint-disable-next-line no-console
+    console.log(event.key);
     this.setState({ pressedKey: event.key });
   };
 
