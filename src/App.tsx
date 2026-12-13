@@ -4,7 +4,7 @@ interface State {
   pressedKey: string | null;
 }
 
-export class App extends Component<State> {
+export class App extends Component<{}, State> {
   state: State = {
     pressedKey: null,
   };
@@ -14,11 +14,11 @@ export class App extends Component<State> {
   };
 
   componentDidMount(): void {
-    window.addEventListener('keyup', this.handleKey);
+    document.addEventListener('keyup', this.handleKey);
   }
 
   componentWillUnmount(): void {
-    window.removeEventListener('keyup', this.handleKey);
+    document.removeEventListener('keyup', this.handleKey);
   }
 
   render() {
