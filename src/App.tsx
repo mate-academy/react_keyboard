@@ -1,32 +1,37 @@
 import React from 'react';
 
 type State = {
-  key: string;
+  pressedKey: string;
 }
 
 export class App extends React.Component<{}, State> {
 state: State = {
-  key: `Nothing was pressed yet`,
+  pressedKey: '',
 };
 
-  hundleFunction = (event: KeyboardEvent) => {
-    return this.setState({key: `The last pressed key is [${event.key}]`});
+  hundleKeyUp = (event: KeyboardEvent) => {
+    return this.setState({pressedKey: event.key});
   }
 
   componentDidMount() {
-    document.addEventListener('keyup', this.hundleFunction)
+    document.addEventListener('keyup', this.hundleKeyUp)
     }
 
   componentWillUnmount(): void {
-    document.removeEventListener('keyup', this.hundleFunction);
+    document.removeEventListener('keyup', this.hundleKeyUp);
   }
 
   render() {
 
     return(
-      <div className="App">
-        <p className="App__message">{this.state.key}</p>
-      </div>
+    this.state.pressedKey ?  
+    <div className="App">
+      <p className="App__message">The last pressed key is [{this.state.pressedKey}]</p>
+    </div>
+    :
+    <div className="App">
+      <p className="App__message">Nothing was pressed yet</p>
+    </div>
     )
   }
 }
