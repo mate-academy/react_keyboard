@@ -9,16 +9,16 @@ state: State = {
   pressedKey: '',
 };
 
-  hundleKeyUp = (event: KeyboardEvent) => {
+  handleKeyUp = (event: KeyboardEvent) => {
     return this.setState({pressedKey: event.key});
   }
 
   componentDidMount() {
-    document.addEventListener('keyup', this.hundleKeyUp)
+    document.addEventListener('keyup', this.handleKeyUp)
     }
 
   componentWillUnmount(): void {
-    document.removeEventListener('keyup', this.hundleKeyUp);
+    document.removeEventListener('keyup', this.handleKeyUp);
   }
 
   render() {
