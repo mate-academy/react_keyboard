@@ -2,7 +2,7 @@ import React from 'react';
 
 type State = { pressedKey: string | null };
 
-export class App extends React.Component<State> {
+export class App extends React.Component<{}, State> {
   state: State = { pressedKey: null };
 
   handleKeyup = (event: KeyboardEvent) => {
