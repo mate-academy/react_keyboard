@@ -7,11 +7,11 @@ type State = {
 export class App extends React.Component<State> {
   state = {
     message: 'Nothing was pressed yet',
-    key: '',
+    pressedKey: '',
   };
 
   handleKey = (event: KeyboardEvent) => {
-    this.setState({ message: `The last pressed key is [${event.key}]` });
+    this.setState({ pressedKey: event.key });
   };
 
   componentDidMount() {
@@ -25,7 +25,11 @@ export class App extends React.Component<State> {
   render() {
     return (
       <div className="App">
-        <p className="App__message"> {this.state.message} </p>
+        <p className="App__message">
+          {this.state.pressedKey !== ''
+            ? `The last pressed key is [${this.state.pressedKey}]`
+            : 'Nothing was pressed yet'}
+        </p>
       </div>
     );
   }
