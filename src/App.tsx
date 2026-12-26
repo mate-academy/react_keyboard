@@ -1,12 +1,11 @@
 import React from 'react';
 
 type State = {
-  message: string;
-  key: string;
+  pressedKey: string;
 };
-export class App extends React.Component<State> {
+
+export class App extends React.Component<{}, State> {
   state = {
-    message: 'Nothing was pressed yet',
     pressedKey: '',
   };
 
